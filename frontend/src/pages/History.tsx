@@ -1,5 +1,5 @@
 import React, { useEffect, useState } from 'react';
-import { Search, Filter, History as HistoryIcon, Star, RefreshCw } from 'lucide-react';
+import { Search, History as HistoryIcon, Star } from 'lucide-react';
 import { Campaign } from '../types/campaign';
 import { campaignApi } from '../services/api';
 import { CampaignCard } from '../components/history/CampaignCard';

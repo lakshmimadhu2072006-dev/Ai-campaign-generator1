@@ -28,6 +28,7 @@ def generate_ai_campaign(
     # Try OpenAI if API key is available
     if api_key and api_key.strip():
         try:
+            # pyrefly: ignore [missing-import]
             import openai
             client = openai.OpenAI(api_key=api_key.strip())
             
@@ -200,12 +201,12 @@ def generate_contextual_fallback_campaign(
             "demographics": f"Targeting proactive buyers in {location} within the {clean_ind} domain looking to achieve: {campaign_goal}.",
             "pain_points": [
                 f"Inefficient current tools and lack of dedicated solutions for {clean_ind}.",
-                f"High overhead costs and wasted time searching for quality options.",
-                f"Uncertainty regarding quality, support, and long-term return on investment."
+                "High overhead costs and wasted time searching for quality options.",
+                "Uncertainty regarding quality, support, and long-term return on investment."
             ],
             "desires": [
                 f"Seamless integration of {clean_p_name} into daily workflow.",
-                f"Measurable improvements in performance, speed, and peace of mind.",
+                "Measurable improvements in performance, speed, and peace of mind.",
                 f"A trusted brand partner ({clean_b_name}) with top-tier customer support."
             ]
         },

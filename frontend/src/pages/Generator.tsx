@@ -1,6 +1,5 @@
 import React, { useState } from 'react';
-import { useNavigate } from 'react-router-dom';
-import { Wand2, Sparkles } from 'lucide-react';
+import { Wand2 } from 'lucide-react';
 import { CampaignInput, Campaign } from '../types/campaign';
 import { campaignApi } from '../services/api';
 import { CampaignForm } from '../components/generator/CampaignForm';
@@ -12,7 +11,6 @@ export const Generator: React.FC = () => {
   const [isGenerating, setIsGenerating] = useState(false);
   const [generatedCampaign, setGeneratedCampaign] = useState<Campaign | null>(null);
   const { showToast } = useToast();
-  const navigate = useNavigate();
 
   const handleGenerate = async (input: CampaignInput) => {
     setIsGenerating(true);

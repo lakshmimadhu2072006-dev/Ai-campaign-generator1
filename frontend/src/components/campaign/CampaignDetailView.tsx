@@ -1,6 +1,6 @@
 import React, { useState } from 'react';
 import { 
-  Sparkles, Star, Download, Copy, Check, Share2, Calendar, BarChart3, 
+  Sparkles, Star, Download, Copy, Check, Calendar, BarChart3, 
   Search, Megaphone, FileText, Palette, Users, DollarSign, Clock, Layers, ArrowLeft
 } from 'lucide-react';
 import { Campaign } from '../../types/campaign';

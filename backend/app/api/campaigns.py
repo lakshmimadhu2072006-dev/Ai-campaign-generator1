@@ -1,7 +1,10 @@
 import json
 from typing import List, Optional
-from fastapi import APIRouter, Depends, HTTPException, status, Query
+# pyrefly: ignore [missing-import]
+from fastapi import APIRouter, Depends, HTTPException, Query
+# pyrefly: ignore [missing-import]
 from fastapi.responses import PlainTextResponse
+# pyrefly: ignore [missing-import]
 from sqlalchemy.orm import Session
 
 from app.db.session import get_db

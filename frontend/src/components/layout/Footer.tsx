@@ -1,5 +1,5 @@
 import React from 'react';
-import { Sparkles, ShieldCheck, Zap, Heart } from 'lucide-react';
+import { Sparkles, ShieldCheck, Zap } from 'lucide-react';
 
 export const Footer: React.FC = () => {
   return (

@@ -1,6 +1,8 @@
 import uuid
 from datetime import datetime
+# pyrefly: ignore [missing-import]
 from sqlalchemy import Column, String, Text, DateTime, ForeignKey, Boolean
+# pyrefly: ignore [missing-import]
 from sqlalchemy.orm import relationship
 from app.db.session import Base
 

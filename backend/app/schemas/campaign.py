@@ -1,5 +1,6 @@
+# pyrefly: ignore [missing-import]
 from pydantic import BaseModel
-from typing import Optional, List, Dict, Any
+from typing import Optional, Dict, Any
 from datetime import datetime
 
 class CampaignCreate(BaseModel):

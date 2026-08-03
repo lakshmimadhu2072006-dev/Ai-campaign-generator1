@@ -1,6 +1,6 @@
 import React from 'react';
 import { NavLink } from 'react-router-dom';
-import { LayoutDashboard, Wand2, History, Star, User, Sparkles, HelpCircle } from 'lucide-react';
+import { LayoutDashboard, Wand2, History, Star, User, Sparkles } from 'lucide-react';
 
 export const Sidebar: React.FC = () => {
   const navItems = [

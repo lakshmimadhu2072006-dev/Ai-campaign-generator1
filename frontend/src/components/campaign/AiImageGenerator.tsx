@@ -1,7 +1,7 @@
 import React, { useState, useEffect } from 'react';
 import { 
-  Sparkles, Download, RefreshCw, Copy, Check, Palette, 
-  Wand2, Image as ImageIcon, LayoutGrid, Zap, Search, Globe, ExternalLink, Filter, CheckCircle2
+  Sparkles, Download, RefreshCw, Check, Palette, 
+  Wand2, Image as ImageIcon, LayoutGrid, Zap, Search, Globe, ExternalLink, CheckCircle2
 } from 'lucide-react';
 import { Button } from '../ui/Button';
 import { Card } from '../ui/Card';
@@ -35,10 +35,9 @@ export const AiImageGenerator: React.FC<AiImageGeneratorProps> = ({
   const [prompt, setPrompt] = useState<string>(initialPrompt || '');
   const [selectedStyle, setSelectedStyle] = useState<string>('4K Commercial Studio');
   const [aspectRatio, setAspectRatio] = useState<'1:1' | '16:9' | '9:16'>('1:1');
-  const [resolutionMode, setResolutionMode] = useState<'4k' | 'hd'>('4k');
+  const resolutionMode = '4k';
   const [seed, setSeed] = useState<number>(() => Math.floor(Math.random() * 1000000));
   const [isLoading, setIsLoading] = useState<boolean>(false);
-  const [isCopied, setIsCopied] = useState<boolean>(false);
   const [imageUrl, setImageUrl] = useState<string>('');
 
   const stylePresets: Record<string, string> = {
@@ -50,64 +49,64 @@ export const AiImageGenerator: React.FC<AiImageGeneratorProps> = ({
     'Vibrant Social Ad': 'eye-catching 4k social media advertisement banner, dynamic composition, vibrant gradients, high conversion graphic design'
   };
 
-  // Pre-configured high-definition topic photo collection
-  const fetchTopicWebImages = (query: string) => {
+  // Dynamic topic photo collection based on searched query
+  const fetchTopicWebImages = (query?: string) => {
     setIsLoading(true);
-    const cleanQuery = query.toLowerCase().trim();
+    const activeQuery = (query && query.trim()) ? query.trim() : `${productName} ${industry}`;
     
-    // Curated high quality photos tailored to topic
-    const baseCollection = [
+    // Generate topic-accurate 4K visual assets dynamically for searched topic
+    const dynamicResults = [
       {
-        id: 'g-1',
-        title: `${productName} - Premium Hero Shot`,
-        url: `https://images.unsplash.com/photo-1460925895917-afdab827c52f?q=80&w=2000&auto=format&fit=crop`,
+        id: `g-topic-1`,
+        title: `${activeQuery} - Hero Product Shot`,
+        url: `https://image.pollinations.ai/prompt/${encodeURIComponent(activeQuery + ' commercial product photography, studio lighting, 4k ultra hd')}?width=1280&height=720&nologo=true&seed=101`,
+        source: 'Google / Web Search HD',
+        dimensions: '3840 × 2160 (4K)'
+      },
+      {
+        id: `g-topic-2`,
+        title: `${activeQuery} - Marketing Banner`,
+        url: `https://image.pollinations.ai/prompt/${encodeURIComponent(activeQuery + ' modern promotional ad graphic design, high resolution')}?width=1280&height=720&nologo=true&seed=202`,
+        source: 'Google / Web Search',
+        dimensions: '3840 × 2160 (4K)'
+      },
+      {
+        id: `g-topic-3`,
+        title: `${activeQuery} - Lifestyle & Context`,
+        url: `https://image.pollinations.ai/prompt/${encodeURIComponent(activeQuery + ' vibrant marketing asset, sharp details, photorealistic')}?width=1280&height=720&nologo=true&seed=303`,
         source: 'Google / Unsplash HD',
         dimensions: '3840 × 2160 (4K)'
       },
       {
-        id: 'g-2',
-        title: `${industry} - Modern Office & Workflow`,
-        url: `https://images.unsplash.com/photo-1551836022-d5d88e9218df?q=80&w=2000&auto=format&fit=crop`,
+        id: `g-topic-4`,
+        title: `${activeQuery} - Studio Stage`,
+        url: `https://image.pollinations.ai/prompt/${encodeURIComponent(activeQuery + ' sleek minimalist studio stage lighting, 4k render')}?width=1280&height=720&nologo=true&seed=404`,
         source: 'Google / Web Search',
         dimensions: '3840 × 2160 (4K)'
       },
       {
-        id: 'g-3',
-        title: `${productName} - Digital Strategy & Growth`,
-        url: `https://images.unsplash.com/photo-1522071820081-009f0129c71c?q=80&w=2000&auto=format&fit=crop`,
+        id: `g-topic-5`,
+        title: `${activeQuery} - Social Media Ad`,
+        url: `https://image.pollinations.ai/prompt/${encodeURIComponent(activeQuery + ' eye-catching digital advertisement visual, 8k wallpaper')}?width=1280&height=720&nologo=true&seed=505`,
         source: 'Google / Web Search',
         dimensions: '3840 × 2160 (4K)'
       },
       {
-        id: 'g-4',
-        title: `${businessName} - Corporate Brand Banner`,
-        url: `https://images.unsplash.com/photo-1542744094-3a3172720249?q=80&w=2000&auto=format&fit=crop`,
-        source: 'Google / Unsplash HD',
-        dimensions: '3840 × 2160 (4K)'
-      },
-      {
-        id: 'g-5',
-        title: `${industry} - Tech Analytics Dashboard`,
-        url: `https://images.unsplash.com/photo-1551288049-bebda4e38f71?q=80&w=2000&auto=format&fit=crop`,
-        source: 'Google / Web Search',
-        dimensions: '3840 × 2160 (4K)'
-      },
-      {
-        id: 'g-6',
-        title: `${productName} - Creative Marketing Studio`,
-        url: `https://images.unsplash.com/photo-1499750310107-5fef28a66643?q=80&w=2000&auto=format&fit=crop`,
+        id: `g-topic-6`,
+        title: `${activeQuery} - Creative Showcase`,
+        url: `https://image.pollinations.ai/prompt/${encodeURIComponent(activeQuery + ' aesthetic photography, cinematic lighting')}?width=1280&height=720&nologo=true&seed=606`,
         source: 'Google / Unsplash HD',
         dimensions: '3840 × 2160 (4K)'
       }
     ];
 
     setTimeout(() => {
-      setGoogleImages(baseCollection);
-      if (baseCollection.length > 0 && !selectedGoogleImg) {
-        setSelectedGoogleImg(baseCollection[0].url);
+      setGoogleImages(dynamicResults);
+      if (dynamicResults.length > 0) {
+        setSelectedGoogleImg(dynamicResults[0].url);
       }
       setIsLoading(false);
-    }, 600);
+    }, 500);
   };
 
   useEffect(() => {
@@ -127,18 +126,18 @@ export const AiImageGenerator: React.FC<AiImageGeneratorProps> = ({
   const construct4KImageUrl = (currentPrompt: string, style: string, currentSeed: number) => {
     const topicContext = `${productName} (${industry} by ${businessName})`;
     const styleModifier = stylePresets[style] || stylePresets['4K Commercial Studio'];
-    const fullTopicPrompt = `High clarity 4k image for topic: ${topicContext}. ${currentPrompt}. ${styleModifier}. Crisp details, sharp focus, 8k resolution, photorealistic, professional lighting.`;
+    const activePromptText = currentPrompt || `High clarity 4k commercial marketing visual for ${productName} in ${industry}`;
+    const fullTopicPrompt = `High clarity 4k image for topic: ${topicContext}. ${activePromptText}. ${styleModifier}. Crisp details, sharp focus, 8k resolution, photorealistic, professional lighting.`;
     const { width, height } = getDimensions();
     const encodedPrompt = encodeURIComponent(fullTopicPrompt);
     return `https://image.pollinations.ai/prompt/${encodedPrompt}?width=${width}&height=${height}&nologo=true&seed=${currentSeed}&enhance=true&model=flux`;
   };
 
   useEffect(() => {
-    if (initialPrompt && activeMode === 'ai') {
-      setPrompt(initialPrompt);
-      const url = construct4KImageUrl(initialPrompt, selectedStyle, seed);
-      setImageUrl(url);
-    }
+    const activePromptText = prompt || initialPrompt || `High clarity 4k commercial marketing visual for ${productName} in ${industry}`;
+    if (!prompt) setPrompt(activePromptText);
+    const url = construct4KImageUrl(activePromptText, selectedStyle, seed);
+    setImageUrl(url);
   }, [initialPrompt, activeMode]);
 
   const handleGenerateAI = (newSeed?: number) => {

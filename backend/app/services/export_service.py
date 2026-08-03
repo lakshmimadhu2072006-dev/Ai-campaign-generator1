@@ -20,7 +20,6 @@ def format_campaign_markdown(campaign_data: Dict[str, Any]) -> str:
     visuals = ai.get("visuals", {})
     calendar = ai.get("content_calendar", [])
     plan_30d = ai.get("marketing_plan_30d", [])
-    budget = ai.get("budget_plan", {})
     kpis = ai.get("estimated_kpis", [])
     times = ai.get("recommended_posting_times", {})
 

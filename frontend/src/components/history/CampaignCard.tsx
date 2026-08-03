@@ -1,6 +1,6 @@
 import React from 'react';
 import { Link } from 'react-router-dom';
-import { Star, Eye, Trash2, Calendar, Sparkles, Copy, Download } from 'lucide-react';
+import { Star, Eye, Trash2, Calendar, Copy, Download } from 'lucide-react';
 import { Campaign } from '../../types/campaign';
 import { Card } from '../ui/Card';
 import { Badge } from '../ui/Badge';

@@ -1,6 +1,6 @@
 import React, { useState } from 'react';
-import { Link, useNavigate, useLocation } from 'react-router-dom';
-import { Sparkles, Sun, Moon, PlusCircle, User, LogOut, Key, ShieldCheck, ChevronDown } from 'lucide-react';
+import { Link, useNavigate } from 'react-router-dom';
+import { Sparkles, Sun, Moon, PlusCircle, User, LogOut, Key, ChevronDown } from 'lucide-react';
 import { useTheme } from '../../context/ThemeContext';
 import { useAuth } from '../../context/AuthContext';
 import { useToast } from '../../context/ToastContext';
@@ -10,7 +10,6 @@ export const Navbar: React.FC = () => {
   const { user, logout, customApiKey, setCustomApiKey } = useAuth();
   const { showToast } = useToast();
   const navigate = useNavigate();
-  const location = useLocation();
 
   const [showProfileMenu, setShowProfileMenu] = useState(false);
   const [showApiKeyModal, setShowApiKeyModal] = useState(false);

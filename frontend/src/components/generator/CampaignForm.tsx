@@ -1,5 +1,5 @@
 import React, { useState } from 'react';
-import { Sparkles, Zap, Building2, Package, Target, DollarSign, Globe, Sliders, Layers, Sparkle } from 'lucide-react';
+import { Sparkles, Zap, Building2, Package, Target, Globe } from 'lucide-react';
 import { CampaignInput } from '../../types/campaign';
 import { Input } from '../ui/Input';
 import { Select } from '../ui/Select';
