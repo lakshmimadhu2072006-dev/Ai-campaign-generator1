@@ -9,6 +9,7 @@ import { Card } from '../ui/Card';
 import { Badge } from '../ui/Badge';
 import { exportService } from '../../services/exportService';
 import { useToast } from '../../context/ToastContext';
+import { AiImageGenerator } from './AiImageGenerator';
 
 interface CampaignDetailViewProps {
   campaign: Campaign;
@@ -409,22 +410,12 @@ export const CampaignDetailView: React.FC<CampaignDetailViewProps> = ({
       {/* TAB 4: CREATIVE & VISUAL PROMPTS */}
       {activeTab === 'visuals' && (
         <div className="space-y-6">
-          <Card className="bg-gradient-to-r from-indigo-950/60 to-purple-950/60 border border-indigo-500/30">
-            <div className="flex justify-between items-center mb-3">
-              <h3 className="text-base font-bold text-white flex items-center gap-2">
-                <Palette className="w-5 h-5 text-accent-pink" /> AI Image Generation Prompt (Midjourney / DALL-E)
-              </h3>
-              <button
-                onClick={() => handleCopyText(ai?.visuals?.image_prompt || '', 'Image Prompt')}
-                className="text-xs font-semibold text-brand-300 hover:text-white flex items-center gap-1"
-              >
-                {copiedKey === 'Image Prompt' ? <Check className="w-3.5 h-3.5 text-emerald-400" /> : <Copy className="w-3.5 h-3.5" />} Copy Prompt
-              </button>
-            </div>
-            <p className="text-xs text-slate-200 bg-slate-900/80 p-4 rounded-xl border border-indigo-500/20 font-mono">
-              {ai?.visuals?.image_prompt}
-            </p>
-          </Card>
+          <AiImageGenerator
+            initialPrompt={ai?.visuals?.image_prompt || ''}
+            productName={campaign.product_name}
+            businessName={campaign.business_name}
+            industry={campaign.industry}
+          />
 
           <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
             <Card>
